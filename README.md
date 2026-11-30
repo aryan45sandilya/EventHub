@@ -162,3 +162,15 @@ The application is production-ready and deployed on Render with optimized perfor
 [![GitHub stars](https://img.shields.io/github/stars/aryan45sandilya/EventHub?style=social)](https://github.com/aryan45sandilya/EventHub)
 
 </div>
+
+## Ticket deletion safeguards
+
+Removing ticket types is restricted to administrators because the current event
+schema does not record an owning organizer. Issued tickets are preserved: attempts
+to delete a type with associated tickets return HTTP 409. Organizers can continue
+managing ticket sales but cannot delete unscoped ticket types. Per-organizer event
+ownership requires a database migration before it can be safely enabled.
+
+Run `python -m unittest discover -s tests -v`. These checks execute the actual
+deletion route body with database doubles; they do not connect to the hosted database.
+Full database integration and browser tests remain separate deployment checks.

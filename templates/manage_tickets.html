@@ -59,9 +59,11 @@
                     <td>&#8377;{{ "%.2f"|format(tt.price) }}</td>
                     <td>{{ tt.quantity }}</td>
                     <td>
+                        {% if session.get('user_role') == 'administrator' %}
                         <form action="{{ url_for('delete_ticket', ticket_id=tt.ticket_type_id) }}" method="POST" style="display:inline;">
                             <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this ticket type?')">Delete</button>
                         </form>
+                        {% endif %}
                     </td>
                 </tr>
                 {% endfor %}
