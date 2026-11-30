@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, request, redirect, url_for, flash, session
+from flask import Flask, render_template, request, redirect, url_for, flash, session, abort
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.exc import IntegrityError
 from dotenv import load_dotenv
@@ -853,10 +853,15 @@ def delete_ticket(ticket_id):
     """Delete a ticket type."""
     ticket_type = TicketType.query.get_or_404(ticket_id)
     event_id = ticket_type.event_id
-    
+    user = User.query.get(session['user_id'])
+    # Events currently have no organizer ownership relation. Restrict destructive
+    # deletion to administrators until ownership can be enforced in the schema.
+    if not user or user.user_type != 'administrator':
+        abort(403)
+    if Ticket.query.filter_by(event_id=event_id, type=ticket_type.type).first():
+        abort(409, description="Issued tickets must be preserved; close ticket sales instead.")
+
     try:
-        # Delete associated tickets first
-        Ticket.query.filter_by(event_id=event_id, type=ticket_type.type).delete()
         db.session.delete(ticket_type)
         db.session.commit()
         flash('Ticket type deleted successfully!', 'success')
