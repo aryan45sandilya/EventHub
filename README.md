@@ -1,15 +1,15 @@
 # EventHub 🎉
 
 > A comprehensive event management platform built with Flask for seamless event organization and ticket booking.
-[![Live Demo](https://img.shields.io/badge/🌐%20Live%20Demo-Visit%20Site-brightgreen?style=for-the-badge)](https://aryan45sandilya.pythonanywhere.com)
 [![Python](https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.0+-black?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge)](https://eventhub-s1xx.onrender.com)
+
+Live deployment links are unavailable as checked on 1 December 2026. Use the local setup instructions below.
 
 ## ✨ Key Highlights
 
-- 🚀 **Production Ready** - Fully deployed and tested on Render
+- 🚀 **Deployment configuration** - Render configuration is included; provision and verify your own live instance before sharing it.
 - 🔒 **Secure** - Bcrypt password hashing, CSRF protection
 - 📱 **Responsive** - Mobile-friendly design
 - ⚡ **Fast** - Optimized database queries with eager loading
