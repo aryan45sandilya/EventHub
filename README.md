@@ -174,3 +174,7 @@ ownership requires a database migration before it can be safely enabled.
 Run `python -m unittest discover -s tests -v`. These checks execute the actual
 deletion route body with database doubles; they do not connect to the hosted database.
 Full database integration and browser tests remain separate deployment checks.
+
+## File organization
+
+Maintenance commands are in `scripts/`; run them from the repository root, for example `python -m scripts.check_database`. Historical diagnostics and the old deployment helper are in `archive/`. Application code, templates, static assets and migrations retain their existing locations.

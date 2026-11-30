@@ -19,7 +19,7 @@ echo ""
 
 # Add all modified files
 echo "➕ Adding files..."
-git add app.py requirements.txt TROUBLESHOOTING.md DEPLOYMENT_CHECKLIST.md FIX_SUMMARY.md deploy.sh
+git add app.py requirements.txt TROUBLESHOOTING.md DEPLOYMENT_CHECKLIST.md FIX_SUMMARY.md archive/scripts/deploy.sh
 
 # Commit with descriptive message
 echo "💾 Committing changes..."

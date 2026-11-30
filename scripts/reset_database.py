@@ -33,7 +33,7 @@ def reset_database():
             print()
             print("Next steps:")
             print("1. Run: python create_admin_users.py")
-            print("2. Run: python init_production_db.py")
+            print("2. Run: python -m scripts.init_production_db")
             print()
             
         except Exception as e:
